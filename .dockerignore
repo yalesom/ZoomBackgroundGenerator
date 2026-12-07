@@ -1,10 +1,15 @@
 .git
+.github
 .gitignore
+.env
+.env.*
+*.log
 node_modules
 dist
+coverage
 test
 README.md
 license.txt
 Dockerfile
-Dockerfile.prod
+Dockerfile.*
 docker-compose.yml

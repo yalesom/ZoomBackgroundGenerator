@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      # Build/test tooling only: it ships nothing to the nginx runtime image.
+      dev-tooling:
+        dependency-type: development
+        update-types: [minor, patch]
+      react:
+        patterns: [react, react-dom]
+
+  # Base images in Dockerfile, Dockerfile.latest and Dockerfile.prod.
+  - package-ecosystem: docker
+    directories: ["/"]
+    schedule:
+      interval: weekly
